@@ -315,6 +315,10 @@
   .fillJa { font-size: 14px; color: #7b5e00; margin-top: 2px; font-weight: bold; line-height: 1.9; }
   #questionMain .fillJa rt { font-size: 55%; }
   .enSpell { font-size: 21px; }
+  /* えいご かんたんモードの 絵・あいさつ */
+  .picMain { font-size: 64px; line-height: 1.1; }
+  .picChoice { font-size: 36px; line-height: 1; }
+  #questionMain .enMain.enPhrase { font-size: 28px; }
   /* 四字熟語の いみ など ながい せんたくし */
   #choices.smallText .choiceBtn { font-size: 15px; line-height: 1.3; min-height: 44px; padding: 6px 8px; }
 
@@ -1790,6 +1794,72 @@ var EN_FILL = [
   ["I ___ a cat.","have",["has","am","having"],"わたしは ねこを かっています。"]
 ];
 
+/* ==================== えいご かんたんモードの ほかの もんだい ====================
+   クリアまでの 80問の うち 55問は レベル9いこうで 出るので、単語だけだと
+   同じ もんだいが くりかえし 出る。絵・数・アルファベット・あいさつ を まぜる */
+
+/* 絵 (えもじ) ⇔ えいたんご。[えもじ, えいご, カタカナ, なかま]
+   おなじ えいごに なる 絵 (🍊 と 🟧 = orange) は 入れない */
+var EN_PIC_EASY = [
+  ["🍎","apple","アップル","fruit"], ["🍌","banana","バナナ","fruit"],
+  ["🍇","grapes","グレープス","fruit"], ["🍓","strawberry","ストロベリー","fruit"],
+  ["🍋","lemon","レモン","fruit"],
+  ["🐶","dog","ドッグ","animal"], ["🐱","cat","キャット","animal"],
+  ["🐦","bird","バード","animal"], ["🐟","fish","フィッシュ","animal"],
+  ["🐰","rabbit","ラビット","animal"], ["🐻","bear","ベア","animal"],
+  ["🐷","pig","ピッグ","animal"], ["🐮","cow","カウ","animal"],
+  ["🚗","car","カー","thing"], ["🚌","bus","バス","thing"], ["🍰","cake","ケーキ","thing"],
+  ["🟥","red","レッド","color"], ["🟦","blue","ブルー","color"],
+  ["🟨","yellow","イエロー","color"], ["🟩","green","グリーン","color"],
+  ["⬛","black","ブラック","color"], ["⬜","white","ホワイト","color"]
+];
+var EN_PIC_MED = [
+  ["🐘","elephant","エレファント","animal"], ["🦁","lion","ライオン","animal"],
+  ["🐒","monkey","モンキー","animal"], ["🐯","tiger","タイガー","animal"],
+  ["🐴","horse","ホース","animal"], ["🐼","panda","パンダ","animal"],
+  ["🍅","tomato","トマト","fruit"], ["🍑","peach","ピーチ","fruit"],
+  ["🚲","bicycle","バイシクル","thing"], ["✈️","airplane","エアプレイン","thing"],
+  ["🚢","ship","シップ","thing"], ["🍕","pizza","ピザ","thing"],
+  ["🍞","bread","ブレッド","thing"], ["🌙","moon","ムーン","thing"],
+  ["☂️","umbrella","アンブレラ","thing"], ["✏️","pencil","ペンシル","thing"],
+  ["🟪","purple","パープル","color"], ["🟫","brown","ブラウン","color"]
+];
+
+/* 数。[すうじ, えいご, カタカナ]。13 と 30 の ように にた 音の 数を まちがいに まぜる */
+var EN_NUM = [
+  [1,"one","ワン"], [2,"two","トゥー"], [3,"three","スリー"], [4,"four","フォー"],
+  [5,"five","ファイブ"], [6,"six","シックス"], [7,"seven","セブン"], [8,"eight","エイト"],
+  [9,"nine","ナイン"], [10,"ten","テン"],
+  [11,"eleven","イレブン"], [12,"twelve","トゥエルブ"], [13,"thirteen","サーティーン"],
+  [14,"fourteen","フォーティーン"], [15,"fifteen","フィフティーン"], [16,"sixteen","シックスティーン"],
+  [17,"seventeen","セブンティーン"], [18,"eighteen","エイティーン"], [19,"nineteen","ナインティーン"],
+  [20,"twenty","トゥエンティ"],
+  [30,"thirty","サーティ"], [40,"forty","フォーティ"], [50,"fifty","フィフティ"],
+  [60,"sixty","シックスティ"], [70,"seventy","セブンティ"], [80,"eighty","エイティ"],
+  [90,"ninety","ナインティ"], [100,"one hundred","ワンハンドレッド"]
+];
+
+/* あいさつ。[えいご, カタカナ, いみ]
+   いみが かさなる もの (Good afternoon = Hello = こんにちは、See you と Goodbye) は 入れない */
+var EN_GREET = [
+  ["Good morning.","グッド モーニング","おはよう"],
+  ["Hello.","ハロー","こんにちは"],
+  ["Good evening.","グッド イブニング","こんばんは"],
+  ["Good night.","グッド ナイト","おやすみ"],
+  ["Goodbye.","グッドバイ","さようなら"],
+  ["Thank you.","サンキュー","ありがとう"],
+  ["You're welcome.","ユア ウェルカム","どういたしまして"],
+  ["I'm sorry.","アイム ソーリー","ごめんなさい"],
+  ["Nice to meet you.","ナイス トゥ ミート ユー","はじめまして"],
+  ["How are you?","ハウ アー ユー","げんきですか"],
+  ["Happy birthday!","ハッピー バースデー","おたんじょうび おめでとう"],
+  ["Let's play!","レッツ プレイ","あそぼう"]
+];
+
+/* アルファベットの にた かたちの 文字 (b と d、M と N など) を まちがいに つかう */
+var ALPHA_LIKE_LOWER = ["bdpq", "mnuw", "ijlt", "ceoa", "hn", "ft", "gqy", "vwy", "kx"];
+var ALPHA_LIKE_UPPER = ["BDPR", "EFL", "MNWV", "OQCGD", "IJLT", "UVWY", "KXY", "HN"];
+
 /* つづりの もんだいで いみを 出すための ひきあて (えいたんご → データ) */
 var EN_BY_WORD = {};
 [EN_EASY, EN_MED, EN_HARD, EN_X1, EN_X2].forEach(function(a) {
@@ -1893,6 +1963,14 @@ var fillDeck = [];
 var capDeck = [];
 var capPool = [];
 var capDeckTier = -1;
+var picDeck = [];
+var picPool = [];
+var picDeckTier = -1;
+var numDeck = [];
+var numPool = [];
+var numDeckTier = -1;
+var greetDeck = [];
+var alphaDeck = [];
 var busy = false;
 
 /* むずかしいモードが ある モード と、えらぶ がめんの せつめい */
@@ -2070,6 +2148,12 @@ function startGame(mode, hard) {
   fillDeck = [];
   capDeck = [];
   capDeckTier = -1;
+  picDeck = [];
+  picDeckTier = -1;
+  numDeck = [];
+  numDeckTier = -1;
+  greetDeck = [];
+  alphaDeck = [];
   $("hardBadge").style.display = state.hard ? "block" : "none";
   $("titleScreen").style.display = "none";
   $("diffScreen").style.display = "none";
@@ -2763,13 +2847,30 @@ function enMeaningHtml(ja, word, kana) {
 }
 
 function makeEnglishQuestion() {
-  // むずかしいモードは つづり・あなうめを 4わり まぜる
+  // むずかしいモードは つづり・あなうめを 4わり、
+  // かんたんモードは 絵・数・アルファベット・あいさつ を レベルに あわせて まぜる
+  var roll = rand(100);
+  var d = difficulty();
   if (state.hard) {
-    var roll = rand(100);
     if (roll < 20) return makeSpellQuestion();
     if (roll < 40) return makeFillQuestion();
+  } else if (d === 0) {
+    // かんたんモード: 単語 35% / 絵 25% / アルファベット 20% / 数 20%
+    if (roll < 25) return makePicQuestion();
+    if (roll < 45) return makeAlphaQuestion();
+    if (roll < 65) return makeNumQuestion();
+  } else if (d === 1) {
+    // 単語 30% / 絵 25% / 数 15% / あいさつ 15% / アルファベット 15%
+    if (roll < 25) return makePicQuestion();
+    if (roll < 40) return makeNumQuestion();
+    if (roll < 55) return makeGreetQuestion();
+    if (roll < 70) return makeAlphaQuestion();
+  } else {
+    // 単語 40% / 絵 20% / 数 20% / あいさつ 20%
+    if (roll < 20) return makePicQuestion();
+    if (roll < 40) return makeNumQuestion();
+    if (roll < 60) return makeGreetQuestion();
   }
-  var d = difficulty();
   if (enDeck.length === 0 || enDeckTier !== d) {
     if (state.hard) {
       enPool = d === 2 ? EN_MED.concat(EN_HARD, EN_X1, EN_X2) :
@@ -2861,6 +2962,169 @@ function makeSpellQuestion() {
     answerLabel: s[0] + " (" + e[1] + ")",
     choices: opts,
     choicesHtml: opts.map(function(w) { return '<span class="enSpell">' + w + '</span>'; })
+  };
+}
+
+/* 絵 ⇔ えいたんご (かんたんモード)。まちがいは なるべく おなじ なかま (どうぶつ・いろ など) から */
+function makePicQuestion() {
+  var d = difficulty();
+  if (picDeck.length === 0 || picDeckTier !== d) {
+    picPool = d === 2 ? EN_PIC_EASY.concat(EN_PIC_MED) :
+              d === 1 ? EN_PIC_MED.slice() :
+                        EN_PIC_EASY.slice();
+    picDeck = shuffle(picPool.slice());
+    picDeckTier = d;
+  }
+  var it = picDeck.pop();
+  var others = picPool.filter(function(e) { return e !== it; });
+  var same = others.filter(function(e) { return e[3] === it[3]; });
+  if (same.length >= 3) others = same;
+  var opts = shuffle([it].concat(shuffle(others).slice(0, 3)));
+  if (rand(2) === 0) {
+    return {
+      label: "この えは えいごで?",
+      main: '<span class="picMain">' + it[0] + '</span>',
+      symbol: true,
+      answer: it[1],
+      answerLabel: it[1] + " (" + it[2] + ")",
+      choices: opts.map(function(e) { return e[1]; }),
+      choicesHtml: opts.map(function(e) { return enWordHtml(e[1], e[2]); })
+    };
+  }
+  return {
+    label: "この えいごの えは どれ?",
+    main: enWordHtml(it[1], it[2]),
+    mainHtml: true,
+    enQ: true,
+    answer: it[0],
+    answerLabel: it[0] + " " + it[1],
+    choices: opts.map(function(e) { return e[0]; }),
+    choicesHtml: opts.map(function(e) { return '<span class="picChoice">' + e[0] + '</span>'; })
+  };
+}
+
+/* 数 ⇔ えいご (かんたんモード)。レベル1〜6は 1〜10、7〜8は 11〜20、9いこうは 100まで。
+   まちがいは 音の にた 数 (13 と 30) と 近い 数 */
+function numTwin(n) {
+  if (n >= 13 && n <= 19) return (n - 10) * 10;
+  if (n >= 30 && n <= 90) return n / 10 + 10;
+  return -1;
+}
+function makeNumQuestion() {
+  var d = difficulty();
+  if (numDeck.length === 0 || numDeckTier !== d) {
+    numPool = d === 2 ? EN_NUM.slice() :
+              d === 1 ? EN_NUM.slice(10, 20) :
+                        EN_NUM.slice(0, 10);
+    numDeck = shuffle(numPool.slice());
+    numDeckTier = d;
+  }
+  var it = numDeck.pop();
+  var tw = numTwin(it[0]);
+  var others = numPool.filter(function(e) { return e !== it; });
+  var near = shuffle(others.filter(function(e) { return e[0] !== tw; }))
+    .sort(function(a, b) { return Math.abs(a[0] - it[0]) - Math.abs(b[0] - it[0]); });
+  var wrongs = others.filter(function(e) { return e[0] === tw; }).concat(near).slice(0, 3);
+  var opts = shuffle([it].concat(wrongs));
+  if (rand(2) === 0) {
+    return {
+      label: "この 数を えいごで?",
+      main: String(it[0]),
+      big: true,
+      answer: it[1],
+      answerLabel: it[1] + " (" + it[2] + ")",
+      choices: opts.map(function(e) { return e[1]; }),
+      choicesHtml: opts.map(function(e) { return enWordHtml(e[1], e[2]); })
+    };
+  }
+  return {
+    label: "この えいごは いくつ?",
+    main: enWordHtml(it[1], it[2]),
+    mainHtml: true,
+    enQ: true,
+    answer: String(it[0]),
+    answerLabel: it[0] + " (" + it[1] + ")",
+    choices: opts.map(function(e) { return String(e[0]); })
+  };
+}
+
+/* あいさつ (かんたんモード レベル7いこう)。えいご→いみ と いみ→えいご を 半分ずつ */
+function makeGreetQuestion() {
+  if (greetDeck.length === 0) greetDeck = shuffle(EN_GREET.slice());
+  var g = greetDeck.pop();
+  var opts = shuffle([g].concat(shuffle(EN_GREET.filter(function(e) { return e !== g; })).slice(0, 3)));
+  if (rand(2) === 0) {
+    return {
+      label: "この あいさつの いみは?",
+      main: '<span class="enWord"><span class="enMain enPhrase">' + g[0] +
+            '</span><span class="enKana">' + g[1] + '</span></span>',
+      mainHtml: true,
+      enQ: true,
+      oneCol: true,
+      answer: g[2],
+      answerLabel: g[2] + " (" + g[0] + ")",
+      choices: opts.map(function(e) { return e[2]; })
+    };
+  }
+  return {
+    label: "この あいさつを えいごで?",
+    main: g[2],
+    sentence: true,
+    oneCol: true,
+    answer: g[0],
+    answerLabel: g[0] + " (" + g[1] + ")",
+    choices: opts.map(function(e) { return e[0]; }),
+    choicesHtml: opts.map(function(e) { return enWordHtml(e[0], e[1]); })
+  };
+}
+
+/* アルファベット (かんたんモード レベル1〜8)。おおもじ→こもじ、こもじ→おおもじ、つぎの 文字。
+   まちがいは 形の にた 文字 (b/d/p/q) を ゆうせん。
+   こもじの l と おおもじの I は 見分けにくい 書体が あるので まちがいに 使わず、
+   l を 見せて おおもじを きく もんだいも 出さない */
+var ALPHA = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+function alphaWrongs(ch, upper) {
+  var groups = upper ? ALPHA_LIKE_UPPER : ALPHA_LIKE_LOWER;
+  var bad = function(c) { return c === ch || c === "l" || c === "I"; };
+  var like = [];
+  groups.forEach(function(g) {
+    if (g.indexOf(ch) < 0) return;
+    g.split("").forEach(function(c) { if (!bad(c) && like.indexOf(c) < 0) like.push(c); });
+  });
+  var rest = (upper ? ALPHA : ALPHA.toLowerCase()).split("").filter(function(c) {
+    return !bad(c) && like.indexOf(c) < 0;
+  });
+  return shuffle(like).concat(shuffle(rest)).slice(0, 3);
+}
+function makeAlphaQuestion() {
+  if (alphaDeck.length === 0) alphaDeck = shuffle(ALPHA.split(""));
+  var U = alphaDeck.pop(), L = U.toLowerCase();
+  var kind = rand(3);
+  if (kind === 1 && L === "l") kind = 0;
+  if (kind === 0) {
+    return {
+      label: "おおもじ「" + U + "」の こもじは?",
+      main: U, big: true, answer: L,
+      choices: shuffle([L].concat(alphaWrongs(L, false)))
+    };
+  }
+  if (kind === 1) {
+    return {
+      label: "こもじ「" + L + "」の おおもじは?",
+      main: L, big: true, answer: U,
+      choices: shuffle([U].concat(alphaWrongs(U, true)))
+    };
+  }
+  // つぎの 文字: 3文字 ならべて 4つめを きく (レベル7いこうは こもじも 出す)
+  var upper = difficulty() === 0 || rand(2) === 0;
+  var abc = upper ? ALPHA : ALPHA.toLowerCase();
+  var s = Math.min(ALPHA.indexOf(U), 22);
+  var ans = abc.charAt(s + 3);
+  return {
+    label: "つぎに くる もじは?",
+    main: abc.charAt(s) + " " + abc.charAt(s + 1) + " " + abc.charAt(s + 2) + " ?",
+    big: true, answer: ans,
+    choices: shuffle([ans].concat(alphaWrongs(ans, upper)))
   };
 }
 
